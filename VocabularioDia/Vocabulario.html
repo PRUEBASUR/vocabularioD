@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocabulario</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="voca.css">
+</head>
+
+<body>
+    <div class="title">
+        <h1>Vocabulario Nuevo</h1>
+    </div>
+    <div id="datosP">
+        <table>
+            <thead>
+                <tr>
+                    <th>Palabra</th>
+                    <th>Significado</th>
+                    <th>Ejemplo</th>
+                </tr>
+            </thead>
+            <tbody id="tbody" class="tbody">
+                <tr>
+                    <td>
+
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+
+        const superUrl = 'https://murpbznswflcybpbzlly.supabase.co';
+        const superKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im11cnBiem5zd2ZsY3licGJ6bGx5Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1Nzg5MjYxMCwiZXhwIjoyMDczNDY4NjEwfQ.TSJWtyh5uzbK4qZoPINSWmD6V13p6Fuafbd-pXV1bn0';
+        const supabase = window.supabase.createClient(superUrl, superKey)
+
+        async function Infotrip() {
+            const { data, error } = await supabase
+                .from('Palabras')
+                .select('*')
+
+            if (error) {
+                console.log('ERROR AL OBTENER LA INFO', error);
+                return
+            }
+
+            const tbody = document.querySelector('tbody');
+            tbody.innerHTML = ''; 
+    
+            data.forEach(palabra => {
+                tbody.innerHTML += `
+            <tr>
+                <td>${palabra.Palabra}</td>
+                <td>${palabra.Significado}</td>
+                <td>${palabra.Ejemplo}</td>
+            </tr>
+            `;
+        });
+
+
+        }
+        Infotrip();
+
+
+
+
+
+    </script>
+
+
+</body>
+
+</html>
